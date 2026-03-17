@@ -1,0 +1,179 @@
+<!DOCTYPE html><html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pro Cinematic Birthday</title><style>
+body{
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  background:black;
+  color:white;
+  overflow:hidden;
+}
+
+.scene{
+  position:absolute;
+  width:100%;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  opacity:0;
+  transform:scale(1.1);
+  filter:blur(20px);
+  transition:1s ease;
+}
+
+.active{
+  opacity:1;
+  transform:scale(1);
+  filter:blur(0);
+}
+
+h1{
+  font-size:30px;
+  text-align:center;
+  max-width:80%;
+}
+
+img{
+  width:260px;
+  border-radius:15px;
+  box-shadow:0 0 40px rgba(255,255,255,0.4);
+}
+
+/* typing effect */
+.typing{
+  border-right:2px solid white;
+  white-space:nowrap;
+  overflow:hidden;
+}
+
+/* beat */
+.beat{
+  animation:beat 0.6s infinite;
+}
+
+@keyframes beat{
+  0%{transform:scale(1)}
+  50%{transform:scale(1.1)}
+  100%{transform:scale(1)}
+}
+
+/* flash (beat sync illusion) */
+.flash{
+  animation:flash 0.3s;
+}
+
+@keyframes flash{
+  from{background:white}
+  to{background:black}
+}
+
+/* love explosion */
+.love{
+  position:fixed;
+  font-size:20px;
+  animation:explode 2s linear forwards;
+}
+
+@keyframes explode{
+  from{transform:translate(0,0);opacity:1}
+  to{transform:translate(var(--x),var(--y));opacity:0}
+}
+
+/* particles */
+.particle{
+  position:fixed;
+  width:3px;
+  height:3px;
+  background:white;
+  opacity:0.2;
+  border-radius:50%;
+  animation:float linear infinite;
+}
+
+@keyframes float{
+  from{transform:translateY(100vh)}
+  to{transform:translateY(-10vh)}
+}
+
+</style></head><body><div class="scene active"><h1 class="typing" id="text1"></h1></div>
+<div class="scene"><h1 class="typing" id="text2"></h1></div>
+<div class="scene"><img src="foto1.jpg"></div>
+<div class="scene"><img src="foto2.jpg"></div>
+<div class="scene"><h1 class="typing" id="text3"></h1></div>
+<div class="scene"><img src="foto3.jpg"></div>
+<div class="scene"><h1 class="typing" id="text4"></h1></div>
+<div class="scene"><h1 class="beat">❤️</h1></div><audio id="music" autoplay loop>
+  <source src="AhaTik_suara asli - storytulus_4f4511c4-3df9-45f6-8802-d5b3f2d94ac6.mp3" type="audio/mp3">
+</audio><script>
+
+let scenes=document.querySelectorAll(".scene")
+let i=0
+
+function next(){
+  scenes[i].classList.remove("active")
+  i++
+  if(i<scenes.length){
+    scenes[i].classList.add("active")
+  }
+}
+
+setInterval(next,3000)
+
+// typing effect
+function type(id,text,speed){
+  let el=document.getElementById(id)
+  let i=0
+  function typing(){
+    if(i<text.length){
+      el.innerHTML+=text.charAt(i)
+      i++
+      setTimeout(typing,speed)
+    }
+  }
+  typing()
+}
+
+type("text1","Happy Birthday",80)
+type("text2","Cahya Aulia Putri",80)
+type("text3","Semoga semua yang dedee mau tercapai",50)
+type("text4","Aku selalu ada buat kamu",50)
+
+// fake beat sync (flash)
+setInterval(()=>{
+  document.body.classList.add("flash")
+  setTimeout(()=>document.body.classList.remove("flash"),100)
+},2000)
+
+// love explosion at end
+setTimeout(()=>{
+  for(let i=0;i<30;i++){
+    let l=document.createElement("div")
+    l.className="love"
+    l.innerHTML="💖"
+    l.style.left="50%"
+    l.style.top="50%"
+    l.style.setProperty('--x',(Math.random()*400-200)+'px')
+    l.style.setProperty('--y',(Math.random()*400-200)+'px')
+    document.body.appendChild(l)
+  }
+},20000)
+
+// particles
+for(let i=0;i<60;i++){
+  let p=document.createElement("div")
+  p.className="particle"
+  p.style.left=Math.random()*100+"%"
+  p.style.animationDuration=(5+Math.random()*5)+"s"
+  document.body.appendChild(p)
+}
+
+window.onload=function(){
+  document.getElementById("music").play()
+}
+
+</script></body>
+</html>
